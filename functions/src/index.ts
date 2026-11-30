@@ -33,6 +33,7 @@ const PRODIGI_SANDBOX = defineString('PRODIGI_SANDBOX', { default: 'true' });
 // their payments for our photos) through some other site.
 const ORIGIN_ALLOWLIST = [
   /^https:\/\/(www\.)?sdotlabs\.com$/,
+  /^https:\/\/lightlab\.sdotlabs\.com$/,
   /^https:\/\/sdotlabs-2\.(web\.app|firebaseapp\.com)$/,
   /^http:\/\/localhost(:\d+)?$/,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
