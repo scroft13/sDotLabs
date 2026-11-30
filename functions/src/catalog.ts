@@ -51,12 +51,12 @@ const ASPECT_RATIOS: Record<Exclude<PrintAspectRatio, null>, number> = {
   '1:1': 1,
   '2:1': 2,
 };
-const AUTO_MATCH_TOLERANCE = 0.03;
 
 // Server-side mirror of the client's category resolution (client filter is
 // UX only -- this is the authoritative check). Prints always fill the paper
 // edge to edge, so a variant may only be sold for a photo whose resolved
-// category matches the variant's aspectRatio; null means no prints at all.
+// category matches the variant's aspectRatio; null only when the photo has
+// no recorded dimensions.
 export function resolveAspectCategory(
   override: PrintAspectRatio | undefined,
   width: number | null,
@@ -78,7 +78,9 @@ export function resolveAspectCategory(
       bestDiff = diff;
     }
   }
-  return bestDiff <= AUTO_MATCH_TOLERANCE ? best : null;
+  // Always the closest category, matching the client (src/lib/catalog.ts):
+  // prints fill the paper, so an off-ratio photo is cropped, never refused.
+  return best;
 }
 
 // Server-side mirror of the client's resolution guard (client is advisory
