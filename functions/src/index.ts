@@ -172,6 +172,13 @@ export const stripeWebhook = onRequest(
 
     const session = event.data.object as Stripe.Checkout.Session;
     const meta = session.metadata ?? {};
+    // This Stripe account also takes Prints Pending payments, and Stripe sends
+    // every checkout to every endpoint. Only print orders from this site carry
+    // a photoId; anything else is not ours.
+    if (!meta.photoId) {
+      res.status(200).send('Not a Light Lab order');
+      return;
+    }
     const orderRef = db.doc(`orders/${session.id}`);
 
     // Idempotency guard: create() throws ALREADY_EXISTS on Stripe redelivery.
